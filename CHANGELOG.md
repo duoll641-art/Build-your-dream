@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.0.0 - Initial release
-- Added responsive productivity dashboard.
-- Added task creation, completion, deletion, priority, and due dates.
-- Added task filters and completion statistics.
-- Added light/dark theme toggle.
-- Added browser local storage persistence.
+## 2.0.0
+- Created responsive FlowPilot productivity dashboard.
+- Added task creation, priorities, completion, deletion, search and filters.
+- Added 25-minute focus timer.
+- Added progress statistics.
+- Added offline daily planner and optional OpenRouter free-model integration.
+- Added browser-local persistence and API-key safety guidance.

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>AI Smart Productivity</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#172033;--muted:#758096;--line:#e7eaf1;--accent:#6558e8;--accent2:#8b7ff2;--green:#159b72;--red:#d95757;--shadow:0 12px 35px rgba(27,39,70,.07)}
+[data-theme="dark"]{--bg:#0e1421;--panel:#171f2f;--text:#eef2ff;--muted:#a0abc0;--line:#2a3548;--accent:#9488ff;--accent2:#b1a8ff;--green:#43c99a;--red:#ff7777;--shadow:0 12px 35px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:28px 22px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#24b6a1);display:grid;place-items:center;color:white;font-size:21px;font-weight:800}.brand h1{font-size:18px;margin:0;letter-spacing:-.4px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px}.icon-btn,.secondary{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:10px 13px}.hero{background:linear-gradient(120deg,#5548d8,#8076f0 60%,#26b5a0);border-radius:22px;padding:27px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow);margin-bottom:20px}.hero h2{font-size:25px;line-height:1.2;margin:0 0 8px;letter-spacing:-.7px}.hero p{margin:0;color:#eeedff;max-width:540px}.hero-date{text-align:right;font-size:13px;color:#f0efff;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:27px;font-weight:750;margin-top:3px;letter-spacing:-1px}.stat-note{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:18px;align-items:start}.panel{padding:19px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h3{font-size:16px;margin:0}.muted{color:var(--muted)}.add-form{display:grid;grid-template-columns:1fr auto;gap:9px;margin-bottom:14px}.field{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px;padding:12px 13px;outline:none}.field:focus{border-color:var(--accent)}.primary{border:0;background:var(--accent);color:white;border-radius:11px;padding:11px 16px;font-weight:650}.primary:hover{filter:brightness(1.08)}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 14px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 11px;border-radius:20px;font-size:12px}.filter.active{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:var(--accent);color:var(--accent)}.task-list{display:flex;flex-direction:column;gap:9px}.task{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:13px}.check{width:19px;height:19px;accent-color:var(--accent);flex:none}.task-main{min-width:0;flex:1}.task-title{font-weight:600;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.task-meta{font-size:11px;color:var(--muted);margin-top:3px}.priority{font-size:10px;padding:3px 7px;border-radius:20px;background:var(--bg);color:var(--muted)}.priority.High{color:var(--red)}.priority.Medium{color:#c28a27}.delete{border:0;background:transparent;color:var(--muted);font-size:18px;padding:4px 7px}.delete:hover{color:var(--red)}.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px}.side-stack{display:grid;gap:18px}.progress-wrap{display:flex;align-items:center;gap:16px}.ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--progress),var(--line) 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--panel)}.ring strong{position:relative;font-size:17px}.progress-copy strong{display:block;font-size:20px}.progress-copy span{font-size:12px;color:var(--muted)}.tip{background:color-mix(in srgb,var(--accent) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));border-radius:13px;padding:13px;font-size:12px;color:var(--muted);margin-top:14px}.tip b{color:var(--text)}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}.small-select{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:8px;font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--panel);padding:10px 15px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:760px){.app{padding:18px 14px 40px}.hero{padding:22px;align-items:flex-start;flex-direction:column}.hero-date{text-align:left}.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:23px}.topbar{margin-bottom:18px}.brand h1{font-size:16px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr}.add-form{grid-template-columns:1fr}.add-form .primary{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">✦</div><div><h1>AI Smart Productivity</h1><p>Make every day count.</p></div></div>
+  <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button></div>
+</header>
+<section class="hero">
+  <div><h2>Plan with purpose.<br>Make progress every day.</h2><p>A simple workspace to organize your tasks, focus on priorities, and see your progress.</p></div>
+  <div class="hero-date" id="todayLabel"></div>
+</section>
+<section class="stats">
+  <div class="stat"><div class="stat-label">TOTAL TASKS</div><div class="stat-value" id="totalCount">0</div><div class="stat-note">Tasks in your list</div></div>
+  <div class="stat"><div class="stat-label">COMPLETED</div><div class="stat-value" id="doneCount">0</div><div class="stat-note">Small wins add up</div></div>
+  <div class="stat"><div class="stat-label">REMAINING</div><div class="stat-value" id="remainingCount">0</div><div class="stat-note">One step at a time</div></div>
+</section>
+<main class="layout">
+  <section class="panel">
+    <div class="panel-head"><h3>My tasks</h3><span class="muted" id="taskSummary" style="font-size:12px">0 tasks</span></div>
+    <form class="add-form" id="taskForm">
+      <input class="field" id="taskInput" maxlength="120" placeholder="What needs to get done?" required>
+      <button class="primary" type="submit">＋ Add task</button>
+    </form>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select class="small-select" id="priorityInput" aria-label="Priority"><option>Medium</option><option>High</option><option>Low</option></select>
+      <input class="small-select" id="dueInput" type="date" aria-label="Due date">
+    </div>
+    <div class="filters" role="group" aria-label="Task filters">
+      <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">Active</button><button class="filter" data-filter="completed">Completed</button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+  </section>
+  <aside class="side-stack">
+    <section class="panel">
+      <div class="panel-head"><h3>Today's progress</h3><span>◷</span></div>
+      <div class="progress-wrap"><div class="ring" id="progressRing" style="--progress:0%"><strong id="progressPercent">0%</strong></div><div class="progress-copy"><strong id="progressText">Ready when you are</strong><span>Completion rate across your tasks</span></div></div>
+      <div class="tip"><b>Focus tip</b><br>Choose one important task and give it your full attention. Consistent progress beats a perfect plan.</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h3>Quick guide</h3><span>✧</span></div>
+      <div class="muted" style="font-size:12px;line-height:1.8">① Add a task and choose its priority.<br>② Set a due date if you need one.<br>③ Check the circle when it is done.<br>④ Your tasks are saved automatically on this device.</div>
+    </section>
+  </aside>
+</main>
+<div class="footer">AI Smart Productivity · Open-source starter project · Your data stays in this browser</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = 'ai-smart-productivity-v1';
+  let tasks = [];
+  let filter = 'all';
+  let theme = localStorage.getItem('asp-theme') || 'light';
+  try { tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(tasks)) tasks=[]; } catch { tasks=[]; }
+  document.documentElement.dataset.theme = theme;
+  $('themeBtn').textContent = theme === 'dark' ? '☀' : '☾';
+  const date = new Date();
+  $('todayLabel').textContent = date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('dueInput').min = new Date().toISOString().slice(0,10);
+
+  function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); render(); }
+  function notify(message){ const el=$('toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1700); }
+  function escapeHTML(value){ return String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function render(){
+    const total=tasks.length, done=tasks.filter(t=>t.done).length, remaining=total-done;
+    const percent=total?Math.round(done/total*100):0;
+    $('totalCount').textContent=total; $('doneCount').textContent=done; $('remainingCount').textContent=remaining;
+    $('taskSummary').textContent=`${total} ${total===1?'task':'tasks'}`;
+    $('progressRing').style.setProperty('--progress',percent+'%');
+    $('progressPercent').textContent=percent+'%';
+    $('progressText').textContent=total?(percent===100?'All done — great work!':`${done} of ${total} completed`):'Ready when you are';
+    const visible=tasks.filter(t=>filter==='all'||(filter==='active'&&!t.done)||(filter==='completed'&&t.done));
+    $('taskList').innerHTML=visible.length?visible.map(t=>`
+      <div class="task ${t.done?'done':''}" data-id="${t.id}">
+        <input class="check" type="checkbox" ${t.done?'checked':''} aria-label="Mark ${escapeHTML(t.title)} complete">
+        <div class="task-main"><div class="task-title">${escapeHTML(t.title)}</div><div class="task-meta">${t.due?'Due '+escapeHTML(t.due):'No due date'}</div></div>
+        <span class="priority ${t.priority}">${t.priority}</span>
+        <button class="delete" title="Delete task" aria-label="Delete task">×</button>
+      </div>`).join(''):`<div class="empty">${filter==='completed'?'No completed tasks yet.':'Nothing here yet. Add your first task above.'}</div>`;
+  }
+  $('taskForm').addEventListener('submit',e=>{
+    e.preventDefault(); const title=$('taskInput').value.trim(); if(!title)return;
+    tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,priority:$('priorityInput').value,due:$('dueInput').value,done:false,createdAt:new Date().toISOString()});
+    $('taskInput').value=''; $('dueInput').value=''; filter='all'; document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
+    save(); notify('Task added');
+  });
+  $('taskList').addEventListener('change',e=>{
+    if(e.target.classList.contains('check')){const task=tasks.find(t=>t.id===e.target.closest('.task').dataset.id);if(task){task.done=e.target.checked;save();notify(task.done?'Nice work! Task completed':'Task reopened');}}
+  });
+  $('taskList').addEventListener('click',e=>{
+    if(e.target.classList.contains('delete')){const id=e.target.closest('.task').dataset.id;tasks=tasks.filter(t=>t.id!==id);save();notify('Task deleted');}
+  });
+  document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));render();}));
+  $('themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('asp-theme',theme);$('themeBtn').textContent=theme==='dark'?'☀':'☾';});
+  render();
+})();
+</script>
+</body>
+</html>

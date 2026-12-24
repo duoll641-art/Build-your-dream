@@ -82,16 +82,20 @@ h1{font-size:27px;letter-spacing:-.8px;margin:2px 0}
 .langswitch{display:flex;gap:2px;padding:3px;background:var(--p);border:1px solid var(--line);border-radius:10px}
 .langswitch button{border:0;background:none;color:var(--m);font-size:11px;font-weight:700;padding:6px 10px;border-radius:7px}
 .langswitch button.active{background:linear-gradient(120deg,var(--a),var(--b));color:#10131d}
+/* ---- hidden modules: 想恢复显示，删除下面两条规则即可 ---- */
+.grid > .card:first-child,.card.focus,.nav button[data-view="focus"],#focusAdd{display:none}
+.grid{grid-template-columns:1fr}
 /* ---- additions: chat ---- */
-.chat{margin-top:16px}
-.chathead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.chat{margin-top:16px;height:96vh;height:96dvh;width:min(80vw,100%);max-width:1200px;margin-left:auto;margin-right:auto;display:flex;flex-direction:column}
+.chat.collapsed{height:auto;min-height:0}
+.chathead{flex-shrink:0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .chathead h3{margin:0;font-size:15px}
 .chatbadge{font-size:10px;color:var(--b);border:1px solid #2e5f5a;background:#1b3534;border-radius:20px;padding:2px 8px}
 .chatmode{font-size:10.5px;color:var(--m)}
 .chatmode i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--b);margin-right:5px}
 .chatmode.local i{background:#f4d58b}
 .chatactions{margin-left:auto;display:flex;gap:6px}
-.chatbody{height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;padding:14px 4px 6px;margin-top:12px;border-top:1px solid var(--line)}
+.chatbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;padding:14px 4px 6px;margin-top:12px;border-top:1px solid var(--line)}
 .msg{display:flex;gap:9px;animation:fadein .25s ease;max-width:100%}
 .msg.user{flex-direction:row-reverse}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -118,7 +122,7 @@ h1{font-size:27px;letter-spacing:-.8px;margin:2px 0}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--b);animation:blink 1.1s infinite}
 .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
 @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
-.chatfoot{border-top:1px solid var(--line);padding-top:11px;margin-top:6px}
+.chatfoot{flex-shrink:0;border-top:1px solid var(--line);padding-top:11px;margin-top:6px}
 .chatinput{display:flex;gap:8px;align-items:flex-end}
 .chatinput textarea{flex:1;resize:none;background:#101521;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;min-height:44px;max-height:130px;line-height:1.5;font-size:16px;outline:none;overflow-y:auto}
 .chatinput textarea:focus{border-color:var(--a)}
@@ -128,7 +132,7 @@ h1{font-size:27px;letter-spacing:-.8px;margin:2px 0}
 .security{margin:14px 0 0;padding:10px;border:1px solid #4a3f28;background:#2b261b;border-radius:10px;color:#f3d998;font-size:11px;line-height:1.65}
 .keyrow{display:flex;gap:7px}.keyrow input{flex:1;min-width:0}
 @media(max-width:850px){.app{grid-template-columns:70px 1fr}aside{padding:20px 8px;align-items:center}.brand span,.workspace,.nav-label,.tip{display:none}.nav button{text-align:center;padding:12px 8px}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.app{display:block}aside{height:58px;position:sticky;top:0;z-index:3;flex-direction:row;justify-content:space-between;padding:8px 13px;border-right:0;border-bottom:1px solid var(--line)}.brand span{display:inline}.nav{display:flex;gap:1px}.nav button{padding:8px}.nav button .navtext{display:none}main{padding:19px 13px 35px}.top h1{font-size:21px}.actions .btn{font-size:11px;padding:8px}.grid{grid-template-columns:1fr}.stats{gap:8px}.card{padding:13px}.top{flex-wrap:wrap}.chatbody{height:260px}.bubble{max-width:88%}.tools{flex-wrap:wrap}.tools select{max-width:none;flex:1}.chatinput .btn{padding:9px 12px}}
+@media(max-width:620px){.app{display:block}aside{height:58px;position:sticky;top:0;z-index:3;flex-direction:row;justify-content:space-between;padding:8px 13px;border-right:0;border-bottom:1px solid var(--line)}.brand span{display:inline}.nav{display:flex;gap:1px}.nav button{padding:8px}.nav button .navtext{display:none}main{padding:19px 13px 35px}.top h1{font-size:21px}.actions .btn{font-size:11px;padding:8px}.grid{grid-template-columns:1fr}.stats{gap:8px}.card{padding:13px}.top{flex-wrap:wrap}.chat{width:100%;height:96vh;height:96dvh}.bubble{max-width:88%}.tools{flex-wrap:wrap}.tools select{max-width:none;flex:1}.chatinput .btn{padding:9px 12px}}
 </style></head><body><div class="app">
 <aside><div class="brand"><div class="logo">F</div><span>FlowPilot</span></div><div class="workspace"><span data-i18n="workspace">WORKSPACE</span><strong data-i18n="personal">Personal workspace⌄</strong></div><div style="width:100%"><div class="nav-label" data-i18n="workspace">WORKSPACE</div><nav class="nav"><button class="active" data-view="overview">◫ <span class="navtext" data-i18n="navOverview">Overview</span></button><button data-view="tasks">☷ <span class="navtext" data-i18n="navTasks">My tasks</span></button><button data-view="focus">◷ <span class="navtext" data-i18n="navFocus">Focus room</span></button><button data-view="insights">▥ <span class="navtext" data-i18n="navInsights">Insights</span></button></nav></div><div class="tip"><strong data-i18n="tipTitle">✦ Small steps, big momentum</strong><span data-i18n="tipBody">Turn your goals into clear next actions. Progress is saved on this device.</span></div></aside>
 <main><header class="top"><div><div class="eyebrow" id="today"></div><h1 id="title"></h1></div><div class="actions"><div class="langswitch" role="group" aria-label="Language"><button class="active" id="langZh" data-lang="zh">中文</button><button id="langEn" data-lang="en">English</button></div><button class="btn" id="settings">⚙ <span data-i18n="settings">AI Settings</span></button><button class="btn primary" id="focusAdd">＋ <span data-i18n="newTask">New task</span></button></div></header>
@@ -166,7 +170,7 @@ zh:{
  plannerTitle:"✦ AI 每日计划",plannerSub:"把任务清单变成今天可执行的计划。",planBtn:"生成我的计划",planThinking:"思考中…",
  snapshotTitle:"进度快照",snapshotSub:"全部时间",snapDone:"已完成任务",snapFocus:"专注时段",
  snapNote:"除非连接 AI 服务，你的数据只留在这个浏览器里。",
- chatTitle:"✦ FlowPilot AI 对话",chatClear:"清空",chatSend:"发送",chatPh:"随便问问，或让 AI 调整今天的计划…",
+ chatTitle:"✦ FlowPilot AI 对话",chatClear:"清空",chatSend:"发送",chatPh:"随便问，或让 AI 调整计划…",
  chatHint:"Enter 发送 · Shift + Enter 换行 · 聊天记录保存在本机",
  security:"🔒 安全提示：API Key 只保存在本机浏览器 localStorage 中，且只发送到 OpenRouter。此方案适合个人测试，不适合公开生产环境；正式部署应使用安全后端代理。",
  setTitle:"AI 服务设置",setSub:"可选：连接免费模型服务。没有 API Key 也能使用本应用。",provider:"服务商",apiKey:"OpenRouter API Key",

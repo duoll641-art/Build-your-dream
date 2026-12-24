@@ -1,25 +1,589 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131d"><title>FlowPilot — AI Smart Productivity</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10131d"><title>FlowPilot — AI Smart Productivity</title>
 <style>
-:root{--bg:#0d1018;--p:#171d2b;--p2:#20283a;--line:#2b354b;--t:#f4f6fb;--m:#9ba6bb;--a:#8b7cff;--b:#39d6bd;--red:#ff7185}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#252044,transparent 38%),var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1400px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr}aside{padding:25px 17px;border-right:1px solid var(--line);background:#101521cc;display:flex;flex-direction:column;gap:27px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#10131d}.workspace,.tip{padding:13px;border:1px solid var(--line);border-radius:13px;color:var(--m);font-size:12px}.workspace strong{display:block;color:var(--t);font-size:14px}.nav-label{color:#69758c;font-size:10px;letter-spacing:1.3px;margin:0 10px 7px}.nav{display:grid;gap:5px}.nav button{border:0;background:none;color:var(--m);text-align:left;padding:11px;border-radius:10px}.nav button.active,.nav button:hover{background:#292747;color:white}.tip{margin-top:auto;background:#22213f}.tip strong{color:white;display:block;margin-bottom:5px}main{padding:28px clamp(16px,4vw,52px) 50px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.eyebrow{font-size:11px;color:var(--m)}h1{font-size:27px;letter-spacing:-.8px;margin:2px 0}.actions{display:flex;gap:8px}.btn{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--p2);color:white;font-weight:650}.btn.primary{background:linear-gradient(120deg,#8b7cff,#6967e8);border:0}.btn.small{font-size:12px;padding:7px 10px}.hero{padding:23px 25px;border:1px solid #403b6a;border-radius:17px;background:linear-gradient(110deg,#29264d,#1c3040);margin-bottom:19px}.hero h2{margin:3px 0;font-size:22px}.hero p{margin:0;color:#c3c8dc;font-size:13px}.date{font-size:11px;color:#c2baff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.card{background:linear-gradient(145deg,#191f2e,#141a26);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.statlabel{font-size:12px;color:var(--m)}.num{font-size:27px;font-weight:800;margin:5px 0}.smallmuted{font-size:11px;color:var(--m)}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);gap:16px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.head h3{font-size:15px;margin:0}.muted{color:var(--m)}.field{background:#101521;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;min-width:0;outline:none}.field:focus{border-color:var(--a)}.tools{display:flex;gap:7px;margin:10px 0}.tools input{flex:1}.tools select{max-width:120px}.tasks{display:grid;gap:8px}.task{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);background:#171e2b;border-radius:12px}.task.done{opacity:.55}.task.done .tasktitle{text-decoration:line-through}.tasktitle{font-weight:650;overflow-wrap:anywhere}.taskmain{flex:1;min-width:0}.meta{font-size:10px;color:var(--m);margin-top:3px}.pill{font-size:10px;border-radius:20px;padding:2px 7px;background:#30364a}.high{background:#482735;color:#ff9ca9}.medium{background:#403b26;color:#f4d58b}.low{background:#203b39;color:#8be1d2}.check{accent-color:var(--a)}.del{border:0;background:none;color:#8993a7;font-size:18px}.right{display:grid;gap:14px;align-content:start}.focus{text-align:center;background:linear-gradient(145deg,#29254b,#1a2638);border-color:#403a6c}.focus h3{margin:0;font-size:15px}.timer{font-size:46px;font-weight:850;letter-spacing:-2px;margin:7px}.timerbar,.progress{height:7px;border-radius:8px;background:#30384a;overflow:hidden}.timerbar span,.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0}.timeractions{display:flex;justify-content:center;gap:7px;margin-top:13px}.ai p{font-size:12px;color:var(--m)}.output{font-size:12px;white-space:pre-wrap;line-height:1.65;margin-top:12px;max-height:220px;overflow:auto}.status{font-size:11px;color:var(--m);margin-top:8px;min-height:16px}.snapshotrow{display:flex;justify-content:space-between;font-size:12px;margin:12px 0 6px}.empty{text-align:center;color:var(--m);padding:25px;border:1px dashed var(--line);border-radius:12px;font-size:12px}.modalbg{position:fixed;inset:0;background:#05070bdd;display:none;place-items:center;padding:18px;z-index:5}.modalbg.show{display:grid}.modal{width:min(500px,100%);background:#191f2e;border:1px solid var(--line);border-radius:17px;padding:21px}.modal h2{margin:0}.modal p,.modal label{font-size:12px;color:var(--m)}.modal label{display:block;margin:13px 0 5px}.modal input{width:100%}.warning{padding:10px;background:#393222;color:#f3d998;border-radius:9px;font-size:11px;margin-top:12px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e9e8ff;color:#18172a;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:700}.toast.show{display:block}
-@media(max-width:850px){.app{grid-template-columns:70px 1fr}aside{padding:20px 8px;align-items:center}.brand span,.workspace,.nav-label,.tip{display:none}.nav button{text-align:center;padding:12px 8px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.app{display:block}aside{height:58px;position:sticky;top:0;z-index:3;flex-direction:row;justify-content:space-between;padding:8px 13px;border-right:0;border-bottom:1px solid var(--line)}.brand span{display:inline}.nav{display:flex;gap:1px}.nav button{padding:8px}.nav button .navtext{display:none}main{padding:19px 13px 35px}.top h1{font-size:21px}.actions .btn{font-size:11px;padding:8px}.grid{grid-template-columns:1fr}.stats{gap:8px}.card{padding:13px}}
+:root{--bg:#0d1018;--p:#171d2b;--p2:#20283a;--line:#2b354b;--t:#f4f6fb;--m:#9ba6bb;--a:#8b7cff;--b:#39d6bd;--red:#ff7185}
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#252044,transparent 38%),var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1400px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+aside{padding:25px 17px;border-right:1px solid var(--line);background:#101521cc;display:flex;flex-direction:column;gap:27px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#10131d}
+.workspace,.tip{padding:13px;border:1px solid var(--line);border-radius:13px;color:var(--m);font-size:12px}
+.workspace strong{display:block;color:var(--t);font-size:14px}
+.nav-label{color:#69758c;font-size:10px;letter-spacing:1.3px;margin:0 10px 7px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:none;color:var(--m);text-align:left;padding:11px;border-radius:10px}
+.nav button.active,.nav button:hover{background:#292747;color:white}
+.tip{margin-top:auto;background:#22213f}
+.tip strong{color:white;display:block;margin-bottom:5px}
+main{padding:28px clamp(16px,4vw,52px) 50px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.eyebrow{font-size:11px;color:var(--m)}
+h1{font-size:27px;letter-spacing:-.8px;margin:2px 0}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--p2);color:white;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,#8b7cff,#6967e8);border:0}
+.btn.small{font-size:12px;padding:7px 10px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.hero{padding:23px 25px;border:1px solid #403b6a;border-radius:17px;background:linear-gradient(110deg,#29264d,#1c3040);margin-bottom:19px}
+.hero h2{margin:3px 0;font-size:22px}
+.hero p{margin:0;color:#c3c8dc;font-size:13px}
+.date{font-size:11px;color:#c2baff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.card{background:linear-gradient(145deg,#191f2e,#141a26);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}
+.statlabel{font-size:12px;color:var(--m)}
+.num{font-size:27px;font-weight:800;margin:5px 0}
+.smallmuted{font-size:11px;color:var(--m)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);gap:16px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:8px}
+.head h3{font-size:15px;margin:0}
+.muted{color:var(--m)}
+.field{background:#101521;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;min-width:0;outline:none}
+.field:focus{border-color:var(--a)}
+.tools{display:flex;gap:7px;margin:10px 0}
+.tools input{flex:1}
+.tools select{max-width:120px}
+.tasks{display:grid;gap:8px}
+.task{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);background:#171e2b;border-radius:12px}
+.task.done{opacity:.55}
+.task.done .tasktitle{text-decoration:line-through}
+.tasktitle{font-weight:650;overflow-wrap:anywhere}
+.taskmain{flex:1;min-width:0}
+.meta{font-size:10px;color:var(--m);margin-top:3px}
+.pill{font-size:10px;border-radius:20px;padding:2px 7px;background:#30364a}
+.high{background:#482735;color:#ff9ca9}
+.medium{background:#403b26;color:#f4d58b}
+.low{background:#203b39;color:#8be1d2}
+.check{accent-color:var(--a)}
+.del{border:0;background:none;color:#8993a7;font-size:18px}
+.right{display:grid;gap:14px;align-content:start}
+.focus{text-align:center;background:linear-gradient(145deg,#29254b,#1a2638);border-color:#403a6c}
+.focus h3{margin:0;font-size:15px}
+.timer{font-size:46px;font-weight:850;letter-spacing:-2px;margin:7px}
+.timerbar,.progress{height:7px;border-radius:8px;background:#30384a;overflow:hidden}
+.timerbar span,.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0}
+.timeractions{display:flex;justify-content:center;gap:7px;margin-top:13px}
+.ai p{font-size:12px;color:var(--m)}
+.output{font-size:12px;white-space:pre-wrap;line-height:1.65;margin-top:12px;max-height:220px;overflow:auto}
+.status{font-size:11px;color:var(--m);margin-top:8px;min-height:16px}
+.snapshotrow{display:flex;justify-content:space-between;font-size:12px;margin:12px 0 6px}
+.empty{text-align:center;color:var(--m);padding:25px;border:1px dashed var(--line);border-radius:12px;font-size:12px}
+.modalbg{position:fixed;inset:0;background:#05070bdd;display:none;place-items:center;padding:18px;z-index:15}
+.modalbg.show{display:grid}
+.modal{width:min(500px,100%);max-height:90vh;overflow:auto;background:#191f2e;border:1px solid var(--line);border-radius:17px;padding:21px}
+.modal h2{margin:0}
+.modal p,.modal label{font-size:12px;color:var(--m)}
+.modal label{display:block;margin:13px 0 5px}
+.modal input{width:100%}
+.warning{padding:10px;background:#393222;color:#f3d998;border-radius:9px;font-size:11px;margin-top:12px;line-height:1.65}
+.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px;flex-wrap:wrap}
+.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e9e8ff;color:#18172a;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:700;z-index:30;max-width:90vw;text-align:center}
+.toast.show{display:block}
+/* ---- additions: language switch ---- */
+.langswitch{display:flex;gap:2px;padding:3px;background:var(--p);border:1px solid var(--line);border-radius:10px}
+.langswitch button{border:0;background:none;color:var(--m);font-size:11px;font-weight:700;padding:6px 10px;border-radius:7px}
+.langswitch button.active{background:linear-gradient(120deg,var(--a),var(--b));color:#10131d}
+/* ---- additions: chat ---- */
+.chat{margin-top:16px}
+.chathead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.chathead h3{margin:0;font-size:15px}
+.chatbadge{font-size:10px;color:var(--b);border:1px solid #2e5f5a;background:#1b3534;border-radius:20px;padding:2px 8px}
+.chatmode{font-size:10.5px;color:var(--m)}
+.chatmode i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--b);margin-right:5px}
+.chatmode.local i{background:#f4d58b}
+.chatactions{margin-left:auto;display:flex;gap:6px}
+.chatbody{height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;padding:14px 4px 6px;margin-top:12px;border-top:1px solid var(--line)}
+.msg{display:flex;gap:9px;animation:fadein .25s ease;max-width:100%}
+.msg.user{flex-direction:row-reverse}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.av{width:26px;height:26px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#10131d;background:linear-gradient(135deg,var(--a),var(--b))}
+.msg.user .av{background:var(--p2);color:var(--t)}
+.bubble{max-width:min(80%,660px);padding:10px 13px;border-radius:13px;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user .bubble{background:linear-gradient(120deg,#5b4fd6,#4a63c9);border-bottom-right-radius:5px}
+.msg.ai .bubble{background:#20283a;border:1px solid var(--line);border-bottom-left-radius:5px}
+.bubble b,.bubble strong{color:var(--b)}
+.msgtime{font-size:10px;color:var(--m);margin-top:5px}
+.chatwelcome{text-align:center;color:var(--m);font-size:12px;padding:16px 10px;line-height:1.8}
+.chatwelcome .big{font-size:26px;display:block;color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chip{font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);background:#101521;color:var(--m)}
+.chip:hover{border-color:var(--b);color:var(--b)}
+.proposal{margin-top:8px;border:1px solid #4a4070;background:#232040;border-radius:12px;padding:12px;max-width:min(88%,700px)}
+.proposal h4{margin:0 0 4px;font-size:12.5px;color:#c2baff}
+.proposal .psum{font-size:11.5px;color:var(--m);margin-bottom:8px}
+.proposal ul{margin:0 0 10px;padding-left:18px;font-size:11.5px;line-height:1.8}
+.proposalbtns{display:flex;gap:7px;flex-wrap:wrap}
+.propstate{font-size:11.5px;color:var(--b);font-weight:700}
+.propstate.cancel{color:var(--m)}
+.typing{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--b);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.chatfoot{border-top:1px solid var(--line);padding-top:11px;margin-top:6px}
+.chatinput{display:flex;gap:8px;align-items:flex-end}
+.chatinput textarea{flex:1;resize:none;background:#101521;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;min-height:44px;max-height:130px;line-height:1.5;font-size:16px;outline:none;overflow-y:auto}
+.chatinput textarea:focus{border-color:var(--a)}
+.chatinput .btn{height:44px}
+.chathint{font-size:10.5px;color:var(--m);margin-top:7px;text-align:center}
+.chat.collapsed .chatbody,.chat.collapsed .chatfoot{display:none}
+.security{margin:14px 0 0;padding:10px;border:1px solid #4a3f28;background:#2b261b;border-radius:10px;color:#f3d998;font-size:11px;line-height:1.65}
+.keyrow{display:flex;gap:7px}.keyrow input{flex:1;min-width:0}
+@media(max-width:850px){.app{grid-template-columns:70px 1fr}aside{padding:20px 8px;align-items:center}.brand span,.workspace,.nav-label,.tip{display:none}.nav button{text-align:center;padding:12px 8px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.app{display:block}aside{height:58px;position:sticky;top:0;z-index:3;flex-direction:row;justify-content:space-between;padding:8px 13px;border-right:0;border-bottom:1px solid var(--line)}.brand span{display:inline}.nav{display:flex;gap:1px}.nav button{padding:8px}.nav button .navtext{display:none}main{padding:19px 13px 35px}.top h1{font-size:21px}.actions .btn{font-size:11px;padding:8px}.grid{grid-template-columns:1fr}.stats{gap:8px}.card{padding:13px}.top{flex-wrap:wrap}.chatbody{height:260px}.bubble{max-width:88%}.tools{flex-wrap:wrap}.tools select{max-width:none;flex:1}.chatinput .btn{padding:9px 12px}}
 </style></head><body><div class="app">
-<aside><div class="brand"><div class="logo">F</div><span>FlowPilot</span></div><div class="workspace">WORKSPACE<strong>Personal workspace⌄</strong></div><div style="width:100%"><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-view="overview">◫ <span class="navtext">Overview</span></button><button data-view="tasks">☷ <span class="navtext">My tasks</span></button><button data-view="focus">◷ <span class="navtext">Focus room</span></button><button data-view="insights">▥ <span class="navtext">Insights</span></button></nav></div><div class="tip"><strong>✦ Small steps, big momentum</strong>Turn your goals into clear next actions. Progress is saved on this device.</div></aside>
-<main><header class="top"><div><div class="eyebrow" id="today"></div><h1 id="title">Good day. Let's make it count.</h1></div><div class="actions"><button class="btn" id="settings">⚙ AI Settings</button><button class="btn primary" id="focusAdd">＋ New task</button></div></header>
-<section class="hero"><div class="date" id="date"></div><h2>Make room for meaningful work.</h2><p>Plan intentionally. Focus deeply. Finish with confidence.</p></section>
-<section class="stats"><div class="card"><div class="statlabel">Total tasks</div><div class="num" id="total">0</div><div class="smallmuted">In your workspace</div></div><div class="card"><div class="statlabel">Completed</div><div class="num" id="done">0</div><div class="smallmuted">Tasks checked off</div></div><div class="card"><div class="statlabel">Completion</div><div class="num" id="rate">0%</div><div class="smallmuted">Overall progress</div></div><div class="card"><div class="statlabel">Focus minutes</div><div class="num" id="minutes">0</div><div class="smallmuted">Completed focus sessions</div></div></section>
-<div class="grid"><section class="card"><div class="head"><h3 id="taskheading">Today's priorities</h3><span class="muted" id="count">0 tasks</span></div><div class="tools"><input class="field" id="newtask" placeholder="Add a task and press Enter…" maxlength="120"><select class="field" id="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select><button class="btn primary" id="add">Add</button></div><div class="tools"><select class="field" id="filter"><option value="all">All tasks</option><option value="active">Active</option><option value="done">Completed</option></select><input class="field" id="search" placeholder="Search tasks…"></div><div class="tasks" id="tasks"></div></section>
-<div class="right"><section class="card focus"><h3>◷ Focus session</h3><div class="timer" id="timer">25:00</div><div class="smallmuted" id="timersub">A little focus goes a long way.</div><div class="timerbar"><span id="timerbar"></span></div><div class="timeractions"><button class="btn primary small" id="start">Start</button><button class="btn small" id="reset">Reset</button></div></section>
-<section class="card ai"><div class="head"><h3>✦ AI daily planner</h3><span class="pill">BETA</span></div><p>Turn your task list into a realistic plan for today.</p><button class="btn primary" style="width:100%" id="plan">Generate my plan</button><div class="status" id="status">Offline demo is ready. Add an API key for live AI.</div><div class="output" id="output">Your plan will appear here. You can use this app without connecting an AI provider.</div></section>
-<section class="card"><div class="head"><h3>Progress snapshot</h3><span class="muted">All time</span></div><div class="snapshotrow"><span>Tasks completed</span><strong id="snapdone">0</strong></div><div class="progress"><span id="taskbar"></span></div><div class="snapshotrow"><span>Focus sessions</span><strong id="snapfocus">0 min</strong></div><div class="smallmuted">Your data stays in this browser unless you connect an AI provider.</div></section></div></div></main></div>
-<div class="modalbg" id="modal"><div class="modal"><h2>AI provider settings</h2><p>Optional: connect a free model provider. The app works without an API key.</p><label>Provider</label><input class="field" value="OpenRouter" disabled><label for="key">OpenRouter API key</label><input class="field" id="key" type="password" placeholder="sk-or-…"><label for="model">Model ID</label><input class="field" id="model" value="openrouter/free"><div class="warning">Your key is stored only in this browser's local storage, not in GitHub. Do not use a shared device. A public production app should use a secure backend proxy.</div><div class="modalactions"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="save">Save settings</button></div></div></div><div class="toast" id="toast"></div>
+<aside><div class="brand"><div class="logo">F</div><span>FlowPilot</span></div><div class="workspace"><span data-i18n="workspace">WORKSPACE</span><strong data-i18n="personal">Personal workspace⌄</strong></div><div style="width:100%"><div class="nav-label" data-i18n="workspace">WORKSPACE</div><nav class="nav"><button class="active" data-view="overview">◫ <span class="navtext" data-i18n="navOverview">Overview</span></button><button data-view="tasks">☷ <span class="navtext" data-i18n="navTasks">My tasks</span></button><button data-view="focus">◷ <span class="navtext" data-i18n="navFocus">Focus room</span></button><button data-view="insights">▥ <span class="navtext" data-i18n="navInsights">Insights</span></button></nav></div><div class="tip"><strong data-i18n="tipTitle">✦ Small steps, big momentum</strong><span data-i18n="tipBody">Turn your goals into clear next actions. Progress is saved on this device.</span></div></aside>
+<main><header class="top"><div><div class="eyebrow" id="today"></div><h1 id="title"></h1></div><div class="actions"><div class="langswitch" role="group" aria-label="Language"><button class="active" id="langZh" data-lang="zh">中文</button><button id="langEn" data-lang="en">English</button></div><button class="btn" id="settings">⚙ <span data-i18n="settings">AI Settings</span></button><button class="btn primary" id="focusAdd">＋ <span data-i18n="newTask">New task</span></button></div></header>
+<section class="hero"><div class="date" id="date"></div><h2 data-i18n="heroTitle">Make room for meaningful work.</h2><p data-i18n="heroSub">Plan intentionally. Focus deeply. Finish with confidence.</p></section>
+<section class="stats"><div class="card"><div class="statlabel" data-i18n="statTotal">Total tasks</div><div class="num" id="total">0</div><div class="smallmuted" data-i18n="statTotalSub">In your workspace</div></div><div class="card"><div class="statlabel" data-i18n="statDone">Completed</div><div class="num" id="done">0</div><div class="smallmuted" data-i18n="statDoneSub">Tasks checked off</div></div><div class="card"><div class="statlabel" data-i18n="statRate">Completion</div><div class="num" id="rate">0%</div><div class="smallmuted" data-i18n="statRateSub">Overall progress</div></div><div class="card"><div class="statlabel" data-i18n="statMinutes">Focus minutes</div><div class="num" id="minutes">0</div><div class="smallmuted" data-i18n="statMinutesSub">Completed focus sessions</div></div></section>
+<div class="grid"><section class="card"><div class="head"><h3 id="taskheading"></h3><span class="muted" id="count"></span></div><div class="tools"><input class="field" id="newtask" data-i18n-ph="newtaskPh" placeholder="Add a task and press Enter…" maxlength="120"><select class="field" id="priority"><option value="medium" data-i18n="pMedium">Medium</option><option value="high" data-i18n="pHigh">High</option><option value="low" data-i18n="pLow">Low</option></select><button class="btn primary" id="add" data-i18n="addBtn">Add</button></div><div class="tools"><select class="field" id="filter"><option value="all" data-i18n="fAll">All tasks</option><option value="active" data-i18n="fActive">Active</option><option value="done" data-i18n="fDone">Completed</option></select><input class="field" id="search" data-i18n-ph="searchPh" placeholder="Search tasks…"></div><div class="tasks" id="tasks"></div></section>
+<div class="right"><section class="card focus"><h3 data-i18n="focusTitle">◷ Focus session</h3><div class="timer" id="timer">25:00</div><div class="smallmuted" id="timersub"></div><div class="timerbar"><span id="timerbar"></span></div><div class="timeractions"><button class="btn primary small" id="start" data-i18n="start">Start</button><button class="btn small" id="reset" data-i18n="reset">Reset</button></div></section>
+<section class="card ai"><div class="head"><h3 data-i18n="plannerTitle">✦ AI daily planner</h3><span class="pill">BETA</span></div><p data-i18n="plannerSub">Turn your task list into a realistic plan for today.</p><button class="btn primary" style="width:100%" id="plan" data-i18n="planBtn">Generate my plan</button><div class="status" id="status"></div><div class="output" id="output"></div></section>
+<section class="card"><div class="head"><h3 data-i18n="snapshotTitle">Progress snapshot</h3><span class="muted" data-i18n="snapshotSub">All time</span></div><div class="snapshotrow"><span data-i18n="snapDone">Tasks completed</span><strong id="snapdone">0</strong></div><div class="progress"><span id="taskbar"></span></div><div class="snapshotrow"><span data-i18n="snapFocus">Focus sessions</span><strong id="snapfocus">0 min</strong></div><div class="smallmuted" data-i18n="snapNote">Your data stays in this browser unless you connect an AI provider.</div></section></div></div>
+
+<section class="card chat" id="chatcard">
+  <div class="chathead"><h3 data-i18n="chatTitle">✦ FlowPilot AI chat</h3><span class="chatmode" id="chatmode"></span><div class="chatactions"><button class="btn small" id="clearchat" data-i18n="chatClear">Clear</button><button class="btn small" id="togglechat" aria-label="collapse">▾</button></div></div>
+  <div class="chatbody" id="chatbody"></div>
+  <div class="chatfoot"><div class="chatinput"><textarea id="chatinput" rows="1" data-i18n-ph="chatPh" placeholder="Ask anything, or let AI adjust today's plan…"></textarea><button class="btn primary" id="send" data-i18n="chatSend">Send</button></div><div class="chathint" data-i18n="chatHint">Enter to send · Shift + Enter for a new line · Chat history saved on this device</div></div>
+</section>
+<div class="security" data-i18n="security">🔒 Security: your API key is stored only in this browser's localStorage and sent only to OpenRouter. This is for personal testing, not a public production app — use a secure backend proxy for a real deployment.</div>
+</main></div>
+<div class="modalbg" id="modal"><div class="modal"><h2 data-i18n="setTitle">AI provider settings</h2><p data-i18n="setSub">Optional: connect a free model provider. The app works without an API key.</p><label data-i18n="provider">Provider</label><input class="field" value="OpenRouter" disabled><label for="key" data-i18n="apiKey">OpenRouter API key</label><div class="keyrow"><input class="field" id="key" type="password" placeholder="sk-or-…" autocomplete="off" spellcheck="false"><button class="btn small" id="togglekey" data-i18n="showKey">Show</button></div><label for="model" data-i18n="modelId">Model ID</label><input class="field" id="model" value="openrouter/free"><div class="warning" data-i18n="warning">Your key is stored only in this browser's local storage, not in GitHub. Do not use a shared device. A public production app should use a secure backend proxy.</div><div class="modalactions"><button class="btn" id="testconn" data-i18n="testConn">Test connection</button><button class="btn" id="cancel" data-i18n="cancel">Cancel</button><button class="btn primary" id="save" data-i18n="save">Save settings</button></div></div></div><div class="toast" id="toast"></div>
 <script>
-(()=>{const $=id=>document.getElementById(id),STORE='flowpilot-v2';let data=JSON.parse(localStorage.getItem(STORE)||'null')||{tasks:[],minutes:0,sessions:0},cfg=JSON.parse(localStorage.getItem('flowpilot-ai')||'{}'),secs=1500,interval=null,running=false;const persist=()=>localStorage.setItem(STORE,JSON.stringify(data)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2000)};let now=new Date();$('today').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('date').textContent=now.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}).toUpperCase();
-function render(){let n=data.tasks.length,d=data.tasks.filter(t=>t.done).length,r=n?Math.round(d/n*100):0;$('total').textContent=n;$('done').textContent=d;$('rate').textContent=r+'%';$('minutes').textContent=data.minutes;$('snapdone').textContent=d;$('snapfocus').textContent=data.minutes+' min';$('taskbar').style.width=r+'%';let f=$('filter').value,q=$('search').value.toLowerCase(),list=data.tasks.filter(t=>(f==='all'||(f==='active'&&!t.done)||(f==='done'&&t.done))&&t.title.toLowerCase().includes(q));$('count').textContent=list.length+' tasks';$('tasks').innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}"><input class="check" type="checkbox" data-check="${t.id}" ${t.done?'checked':''}><div class="taskmain"><div class="tasktitle">${esc(t.title)}</div><div class="meta"><span class="pill ${t.priority}">${t.priority.toUpperCase()}</span> · Added ${new Date(t.created).toLocaleDateString()}</div></div><button class="del" data-del="${t.id}">×</button></div>`).join(''):'<div class="empty">No tasks here yet. Add a small next step to get started.</div>';document.querySelectorAll('[data-check]').forEach(e=>e.onchange=()=>{let t=data.tasks.find(x=>x.id===e.dataset.check);t.done=e.checked;persist();render()});document.querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==e.dataset.del);persist();render()})}
-function add(){let title=$('newtask').value.trim();if(!title)return;data.tasks.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,priority:$('priority').value,done:false,created:Date.now()});$('newtask').value='';persist();render();toast('Task added')} $('add').onclick=add;$('newtask').onkeydown=e=>{if(e.key==='Enter')add()};$('focusAdd').onclick=()=>$('newtask').focus();$('filter').onchange=render;$('search').oninput=render;
-function timer(){let m=Math.floor(secs/60),s=secs%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('timerbar').style.width=((1500-secs)/1500*100)+'%'}$('start').onclick=()=>{if(running){clearInterval(interval);running=false;$('start').textContent='Resume';return}running=true;$('start').textContent='Pause';interval=setInterval(()=>{secs--;timer();if(secs<=0){clearInterval(interval);running=false;data.minutes+=25;data.sessions++;persist();render();secs=1500;$('start').textContent='Start';$('timersub').textContent='Session complete. Take a short break!';timer();toast('Focus session completed!')}},1000)};$('reset').onclick=()=>{clearInterval(interval);running=false;secs=1500;$('start').textContent='Start';$('timersub').textContent='A little focus goes a long way.';timer()};timer();
-$('settings').onclick=()=>{$('key').value=cfg.key||'';$('model').value=cfg.model||'openrouter/free';$('modal').classList.add('show')};$('cancel').onclick=()=>$('modal').classList.remove('show');$('save').onclick=()=>{cfg={key:$('key').value.trim(),model:$('model').value.trim()||'openrouter/free'};localStorage.setItem('flowpilot-ai',JSON.stringify(cfg));$('modal').classList.remove('show');$('status').textContent=cfg.key?'AI provider configured.':'Offline demo mode active.';toast('Settings saved on this device')};
-function offline(){let a=data.tasks.filter(t=>!t.done).sort((x,y)=>({high:0,medium:1,low:2}[x.priority]-{high:0,medium:1,low:2}[y.priority]));return a.length?'YOUR SIMPLE PLAN\\n\\n1. Start with: '+a[0].title+' ('+a[0].priority+' priority).\\n2. Work in one 25-minute focus block. Put distractions away.\\n'+(a[1]?'3. Next, make progress on: '+a[1].title+'.\\n':'3. Take a short break and review your progress.\\n')+'\\nTIP\\nKeep your plan realistic. Choose one important outcome before adding more work.\\n\\n(Offline demo plan — connect an API key in AI Settings for a live model response.)':'You have no open tasks. Add one meaningful task, then protect a 25-minute focus block for it.'}
-$('plan').onclick=async()=>{if(!cfg.key){$('output').textContent=offline();$('status').textContent='Offline demo generated. Add your OpenRouter key for live AI.';return}$('plan').disabled=true;$('plan').textContent='Thinking…';$('status').textContent='Contacting the selected free model…';let tasks=data.tasks.filter(t=>!t.done).map(t=>`- [${t.priority}] ${t.title}`).join('\\n');try{let res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+cfg.key,'Content-Type':'application/json'},body:JSON.stringify({model:cfg.model||'openrouter/free',messages:[{role:'user',content:'You are a practical productivity coach. Make a concise realistic daily plan from these tasks. Prioritize high priority tasks, estimate focus blocks, include breaks, do not invent deadlines. Use headings and numbered steps.\\n'+(tasks||'No open tasks.')}]})});let j=await res.json();if(!res.ok)throw Error(j.error?.message||'Request failed: '+res.status);$('output').textContent=j.choices?.[0]?.message?.content||'Empty model response';$('status').textContent='Live AI response · '+(j.model||cfg.model)}catch(e){$('output').textContent=offline()+'\\n\\nConnection issue: '+e.message;$('status').textContent='Check your key, model ID, or free-tier limits.'}finally{$('plan').disabled=false;$('plan').textContent='Generate my plan'}};
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');let v=b.dataset.view,t={overview:"Good day. Let's make it count.",tasks:'Your tasks, your momentum.',focus:'Create space for deep work.',insights:'Your progress at a glance.'};$('title').textContent=t[v];$('taskheading').textContent=v==='tasks'?'Your task list':"Today's priorities";if(v==='focus')$('timer').scrollIntoView({behavior:'smooth',block:'center'});else if(v==='tasks')$('newtask').scrollIntoView({behavior:'smooth',block:'center'});else if(v==='insights')$('snapdone').scrollIntoView({behavior:'smooth',block:'center'});else scrollTo({top:0,behavior:'smooth'})});render()})();
+(()=>{"use strict";
+/* ============ i18n ============ */
+const I18N={
+zh:{
+ workspace:"工作区",personal:"个人工作区⌄",navOverview:"总览",navTasks:"我的任务",navFocus:"专注空间",navInsights:"数据洞察",
+ tipTitle:"✦ 小步积累，持续前进",tipBody:"把目标拆成清晰的下一步。进度保存在本机设备上。",
+ settings:"AI 设置",newTask:"新建任务",
+ heroTitle:"为真正重要的事留出空间。",heroSub:"有意识地规划，专注地执行，从容地收尾。",
+ statTotal:"总任务",statTotalSub:"工作区内",statDone:"已完成",statDoneSub:"已勾选完成",statRate:"完成率",statRateSub:"整体进度",
+ statMinutes:"专注分钟",statMinutesSub:"已完成的专注时段",
+ taskheadingPriorities:"今日优先事项",taskheadingList:"你的任务列表",countUnit:"项任务",
+ newtaskPh:"输入任务并按 Enter…",pMedium:"中",pHigh:"高",pLow:"低",addBtn:"添加",
+ fAll:"全部任务",fActive:"进行中",fDone:"已完成",searchPh:"搜索任务…",
+ focusTitle:"◷ 专注时段",start:"开始",pause:"暂停",resume:"继续",reset:"重置",
+ timersubReady:"一点点专注，就能走得很远。",timersubDone:"专注完成，休息一下吧！",
+ plannerTitle:"✦ AI 每日计划",plannerSub:"把任务清单变成今天可执行的计划。",planBtn:"生成我的计划",planThinking:"思考中…",
+ snapshotTitle:"进度快照",snapshotSub:"全部时间",snapDone:"已完成任务",snapFocus:"专注时段",
+ snapNote:"除非连接 AI 服务，你的数据只留在这个浏览器里。",
+ chatTitle:"✦ FlowPilot AI 对话",chatClear:"清空",chatSend:"发送",chatPh:"随便问问，或让 AI 调整今天的计划…",
+ chatHint:"Enter 发送 · Shift + Enter 换行 · 聊天记录保存在本机",
+ security:"🔒 安全提示：API Key 只保存在本机浏览器 localStorage 中，且只发送到 OpenRouter。此方案适合个人测试，不适合公开生产环境；正式部署应使用安全后端代理。",
+ setTitle:"AI 服务设置",setSub:"可选：连接免费模型服务。没有 API Key 也能使用本应用。",provider:"服务商",apiKey:"OpenRouter API Key",
+ modelId:"Model ID",showKey:"显示",hideKey:"隐藏",testConn:"测试连接",cancel:"取消",save:"保存设置",
+ warning:"密钥仅保存在本机浏览器的 localStorage 中，不会写进 GitHub 源码。请勿在共用设备上使用。浏览器 localStorage 方案适合个人测试，不适合公开生产环境；正式部署应使用安全后端代理保管密钥并转发请求。",
+ titleOverview:"今天状态不错，开始行动吧。",titleTasks:"你的任务，你的节奏。",titleFocus:"为深度工作留出空间。",titleInsights:"一眼看清你的进度。",
+ added:"添加于",minutesUnit:"分钟",dueToday:"今天",dueTomorrow:"明天",
+ statusReady:"离线演示已就绪。填入 API Key 可启用在线 AI。",statusOffline:"已生成离线演示计划。填入 OpenRouter Key 可启用在线 AI。",
+ statusConfigured:"已配置 AI 服务。",statusOfflineMode:"离线演示模式。",statusContact:"正在连接所选的免费模型…",
+ statusLive:"在线 AI 响应 · ",statusCheck:"请检查 Key、Model ID 或免费额度。",
+ outputEmpty:"你的计划会显示在这里。不连接 AI 服务也能正常使用本应用。",
+ offlineHead:"今日简易计划\n\n",offlineStart:"1. 从这件事开始：",offlineFocus:"2. 用一个 25 分钟专注时段推进，把干扰放到一边。\n",offlineNext:"3. 接下来推进：",offlineBreak:"3. 短暂休息，回顾一下进度。\n",
+ offlineTip:"\n建议\n让计划保持现实。先定下一个重要成果，再增加工作量。\n\n（离线演示计划 — 在 AI 设置中填入 API Key 可获得在线模型回复。）",
+ offlineEmpty:"目前没有待办任务。先添加一件有意义的事，再为它守住一个 25 分钟的专注时段。",
+ emptyTasks:"这里还没有任务。先添加一个小的下一步吧。",
+ planPrompt:"你是一位务实的工作效率教练。请根据以下任务制定简洁、可落地的今日计划。优先处理高优先级任务，估算专注时段，安排休息，不要虚构截止时间。请使用标题和编号步骤。\n\n请始终使用简体中文回复。\n\n",
+ noTasks:"暂无待办任务。",planConnIssue:"\n\n连接问题：",
+ chatWelcome:"和 FlowPilot AI 连续对话 — 它了解你的任务数据，能帮你重排、拆分、删除和顺延任务。",
+ chip1:"帮我重新安排今天的计划",chip2:"我今天只有两个小时",chip3:"把大任务拆成五个小任务",chip4:"没完成的安排到明天",
+ chatTyping:"AI 正在思考…",chatClearConfirm:"确定清空全部聊天记录吗？",chatCleared:"聊天记录已清空",
+ modeAI:"OpenRouter AI · {model}",modeLocal:"本地规则模式（未配置 API Key）",
+ noKeyTip:"尚未配置 OpenRouter API Key，当前使用本地规则模式，可离线演示任务调整。在右上角「AI 设置」中填入 Key 后即可启用真实 AI 连续对话。",
+ errNoKey:"未配置 API Key，请在「AI 设置」中填写 OpenRouter API Key。",
+ errApi:"OpenRouter 请求失败：{msg}",errNet:"网络错误或请求超时，请检查网络、API Key 与 Model ID。",errEmpty:"AI 未返回内容，请重试或更换 Model ID。",
+ testing:"正在测试…",testOk:"连接成功，模型可用",testFail:"连接失败：{msg}",testNoKey:"请先填写 API Key",saved:"设置已保存在本机",
+ proposalTitle:"计划调整方案",proposalSummary:"AI 提议以下变更",applyBtn:"确认应用",dismissBtn:"忽略",
+ applied:"方案已应用，任务列表已更新",dismissed:"已忽略该方案",
+ actAdd:"新增：{v}",actDelete:"删除：{v}",actUpdate:"修改：{v}",actReorder:"重排任务顺序（{n} 项）",actMove:"顺延到明天：{v}",actUnknown:"其他调整",
+ actionCount:"共 {n} 项变更",appliedTag:"✓ 已应用",dismissedTag:"— 已忽略",
+ localGreet:"我先看了下当前的任务数据：共 {total} 项，其中 {active} 项待办，{done} 项已完成。",
+ localDefault:"我已结合上下文和当前任务数据为你分析。你可以让我重排计划、按时间预算压缩任务、拆分大任务、删除不需要的任务，或把今天没完成的顺延到明天。",
+ localCtx:"\n\n接着你刚才提到的「{v}」，我已经把它和当前任务数据一起纳入考虑。",
+ localReorder:"已按重要程度重排：高优先级优先、其次中/低，未完成排在已完成之前。确认后即可应用。",
+ localBudget:"你今天只有 {h} 小时（{m} 分钟）。我按优先级挑选了能放进时间预算的任务，其余顺延到明天。确认后即可应用。",
+ localSplit:"我把「{v}」拆成了 5 个更小的可执行任务，并保留原有优先级与总时长。确认后即可应用。",
+ localSplitNone:"目前没有可以拆分的大任务，先添加一个预计时长较长的任务再试试。",
+ localDelete:"我找出了 {n} 项可清理的任务（已完成或不再需要），确认后将从列表移除。",localDeleteNone:"当前没有可清理的已完成任务。",
+ localMove:"我把今天及之前仍未完成的任务顺延到明天，共 {n} 项。确认后即可应用。",localMoveNone:"今天没有未完成的任务需要顺延。",
+ localPlan:"这是基于当前任务的排程建议：优先处理高优先级且耗时可控的事项。",
+ confirmDelete:"确定删除这个任务吗？",taskAdded:"任务已添加",focusDone:"专注时段完成！",
+ pageTitle:"FlowPilot — AI Smart Productivity"
+},
+en:{
+ workspace:"WORKSPACE",personal:"Personal workspace⌄",navOverview:"Overview",navTasks:"My tasks",navFocus:"Focus room",navInsights:"Insights",
+ tipTitle:"✦ Small steps, big momentum",tipBody:"Turn your goals into clear next actions. Progress is saved on this device.",
+ settings:"AI Settings",newTask:"New task",
+ heroTitle:"Make room for meaningful work.",heroSub:"Plan intentionally. Focus deeply. Finish with confidence.",
+ statTotal:"Total tasks",statTotalSub:"In your workspace",statDone:"Completed",statDoneSub:"Tasks checked off",statRate:"Completion",statRateSub:"Overall progress",
+ statMinutes:"Focus minutes",statMinutesSub:"Completed focus sessions",
+ taskheadingPriorities:"Today's priorities",taskheadingList:"Your task list",countUnit:"tasks",
+ newtaskPh:"Add a task and press Enter…",pMedium:"Medium",pHigh:"High",pLow:"Low",addBtn:"Add",
+ fAll:"All tasks",fActive:"Active",fDone:"Completed",searchPh:"Search tasks…",
+ focusTitle:"◷ Focus session",start:"Start",pause:"Pause",resume:"Resume",reset:"Reset",
+ timersubReady:"A little focus goes a long way.",timersubDone:"Session complete. Take a short break!",
+ plannerTitle:"✦ AI daily planner",plannerSub:"Turn your task list into a realistic plan for today.",planBtn:"Generate my plan",planThinking:"Thinking…",
+ snapshotTitle:"Progress snapshot",snapshotSub:"All time",snapDone:"Tasks completed",snapFocus:"Focus sessions",
+ snapNote:"Your data stays in this browser unless you connect an AI provider.",
+ chatTitle:"✦ FlowPilot AI chat",chatClear:"Clear",chatSend:"Send",chatPh:"Ask anything, or let AI adjust today's plan…",
+ chatHint:"Enter to send · Shift + Enter for a new line · Chat history saved on this device",
+ security:"🔒 Security: your API key is stored only in this browser's localStorage and sent only to OpenRouter. This is for personal testing, not a public production app — use a secure backend proxy for a real deployment.",
+ setTitle:"AI provider settings",setSub:"Optional: connect a free model provider. The app works without an API key.",provider:"Provider",apiKey:"OpenRouter API key",
+ modelId:"Model ID",showKey:"Show",hideKey:"Hide",testConn:"Test connection",cancel:"Cancel",save:"Save settings",
+ warning:"Your key is stored only in this browser's local storage, not in GitHub. Do not use a shared device. The localStorage approach is for personal testing, not for public production; a real deployment should keep the key on a secure backend proxy and forward requests there.",
+ titleOverview:"Good day. Let's make it count.",titleTasks:"Your tasks, your momentum.",titleFocus:"Create space for deep work.",titleInsights:"Your progress at a glance.",
+ added:"Added",minutesUnit:"min",dueToday:"Today",dueTomorrow:"Tomorrow",
+ statusReady:"Offline demo is ready. Add an API key for live AI.",statusOffline:"Offline demo generated. Add your OpenRouter key for live AI.",
+ statusConfigured:"AI provider configured.",statusOfflineMode:"Offline demo mode active.",statusContact:"Contacting the selected free model…",
+ statusLive:"Live AI response · ",statusCheck:"Check your key, model ID, or free-tier limits.",
+ outputEmpty:"Your plan will appear here. You can use this app without connecting an AI provider.",
+ offlineHead:"YOUR SIMPLE PLAN\n\n",offlineStart:"1. Start with: ",offlineFocus:"2. Work in one 25-minute focus block. Put distractions away.\n",offlineNext:"3. Next, make progress on: ",offlineBreak:"3. Take a short break and review your progress.\n",
+ offlineTip:"\nTIP\nKeep your plan realistic. Choose one important outcome before adding more work.\n\n(Offline demo plan — connect an API key in AI Settings for a live model response.)",
+ offlineEmpty:"You have no open tasks. Add one meaningful task, then protect a 25-minute focus block for it.",
+ emptyTasks:"No tasks here yet. Add a small next step to get started.",
+ planPrompt:"You are a practical productivity coach. Make a concise realistic daily plan from these tasks. Prioritize high priority tasks, estimate focus blocks, include breaks, do not invent deadlines. Use headings and numbered steps.\n\nAlways reply in English.\n\n",
+ noTasks:"No open tasks.",planConnIssue:"\n\nConnection issue: ",
+ chatWelcome:"Chat continuously with FlowPilot AI — it knows your task data and can reorder, split, delete or reschedule tasks.",
+ chip1:"Replan my day",chip2:"I only have two hours today",chip3:"Split the big task into five",chip4:"Move unfinished tasks to tomorrow",
+ chatTyping:"AI is thinking…",chatClearConfirm:"Clear the entire chat history?",chatCleared:"Chat history cleared",
+ modeAI:"OpenRouter AI · {model}",modeLocal:"Local rules mode (no API Key)",
+ noKeyTip:"No OpenRouter API Key configured. You are in local rules mode, which can still demo task changes offline. Add a Key in “AI Settings” (top right) to enable real continuous AI chat.",
+ errNoKey:"No API Key configured. Please add your OpenRouter API Key in “AI Settings”.",
+ errApi:"OpenRouter request failed: {msg}",errNet:"Network error or timeout. Check your connection, API Key and Model ID.",errEmpty:"The AI returned no content. Please retry or change the Model ID.",
+ testing:"Testing…",testOk:"Connection OK, model available",testFail:"Connection failed: {msg}",testNoKey:"Please enter an API Key first",saved:"Settings saved on this device",
+ proposalTitle:"Plan adjustment proposal",proposalSummary:"AI proposes the following changes",applyBtn:"Apply changes",dismissBtn:"Dismiss",
+ applied:"Applied — task list updated",dismissed:"Proposal dismissed",
+ actAdd:"Add: {v}",actDelete:"Delete: {v}",actUpdate:"Update: {v}",actReorder:"Reorder tasks ({n} items)",actMove:"Move to tomorrow: {v}",actUnknown:"Other change",
+ actionCount:"{n} change(s)",appliedTag:"✓ Applied",dismissedTag:"— Dismissed",
+ localGreet:"I checked your current task data: {total} total, {active} active, {done} completed.",
+ localDefault:"I've analysed this with the conversation context and your task data in mind. You can ask me to replan, fit tasks into a time budget, split a big task, delete unneeded tasks, or move today's unfinished tasks to tomorrow.",
+ localCtx:'\n\nFollowing up on your earlier message "{v}", I kept it in context together with the current task data.',
+ localReorder:"Reordered by importance: high priority first, then medium/low, with unfinished tasks before completed ones. Confirm to apply.",
+ localBudget:"You have {h}h ({m} min) today. I selected tasks by priority to fit that budget and moved the rest to tomorrow. Confirm to apply.",
+ localSplit:'I split "{v}" into 5 smaller actionable tasks, keeping the original priority and total duration. Confirm to apply.',
+ localSplitNone:"There is no big task to split yet. Add a task with a longer estimate and try again.",
+ localDelete:"I found {n} task(s) that can be cleaned up (completed or no longer needed). Confirm to remove them.",localDeleteNone:"There are no completed tasks to clean up.",
+ localMove:"I moved {n} unfinished task(s) due today or earlier to tomorrow. Confirm to apply.",localMoveNone:"No unfinished tasks need to be moved.",
+ localPlan:"Here is a schedule based on your current tasks: handle high-priority, time-bounded items first.",
+ confirmDelete:"Delete this task?",taskAdded:"Task added",focusDone:"Focus session completed!",
+ pageTitle:"FlowPilot — AI Smart Productivity"
+}};
+const $=id=>document.getElementById(id);
+const K={store:'flowpilot-v2',cfg:'flowpilot-ai',lang:'flowpilot-lang',chat:'flowpilot-chat-v2',pomo:'flowpilot-pomo'};
+const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('localStorage unavailable')}};
+let lang=read(K.lang,'zh')==='en'?'en':'zh';
+function L(k,vars){let s=(I18N[lang]&&I18N[lang][k]!==undefined)?I18N[lang][k]:(I18N.zh[k]!==undefined?I18N.zh[k]:k);if(vars)Object.keys(vars).forEach(v=>s=s.split('{'+v+'}').join(String(vars[v])));return s}
+function applyI18n(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=L('pageTitle');
+ document.querySelectorAll('[data-i18n]').forEach(n=>n.textContent=L(n.dataset.i18n));
+ document.querySelectorAll('[data-i18n-ph]').forEach(n=>n.placeholder=L(n.dataset.i18nPh));
+ $('langZh').classList.toggle('active',lang==='zh');$('langEn').classList.toggle('active',lang==='en');
+ $('togglekey').textContent=$('key').type==='password'?L('showKey'):L('hideKey');
+}
+/* ============ original state, same storage keys ============ */
+let data=read(K.store,null)||{tasks:[],minutes:0,sessions:0};
+if(!Array.isArray(data.tasks))data.tasks=[];
+let cfg=read(K.cfg,{});if(typeof cfg!=='object'||cfg===null)cfg={};
+if(!cfg.model)cfg.model='openrouter/free';
+let chat=read(K.chat,[]);if(!Array.isArray(chat))chat=[];
+let pm=read(K.pomo,null);
+let secs=1500,interval=null,running=false,endTime=0;
+const POMO=1500,UI={busy:false,composing:false,view:'overview',status:'',output:''};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2,7));
+const pad=n=>String(n).padStart(2,'0');
+const dateStr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dateStr(new Date());
+const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return dateStr(d)};
+const prioLabel=p=>p==='high'?L('pHigh'):p==='low'?L('pLow'):L('pMedium');
+const findTask=id=>data.tasks.find(t=>t.id===id);
+const persist=()=>write(K.store,data);
+const savePomo=()=>write(K.pomo,{secs,running,endTime});
+let toastTimer=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+/* ============ dates & view ============ */
+function renderDates(){const n=new Date(),opt={weekday:'long',month:'long',day:'numeric'},o2={month:'long',day:'numeric',year:'numeric'};
+ $('today').textContent=n.toLocaleDateString(lang==='zh'?'zh-CN':'en-US',opt).toUpperCase();
+ $('date').textContent=n.toLocaleDateString(lang==='zh'?'zh-CN':'en-US',o2).toUpperCase();}
+const TITLES={overview:'titleOverview',tasks:'titleTasks',focus:'titleFocus',insights:'titleInsights'};
+function renderView(){ $('title').textContent=L(TITLES[UI.view]);$('taskheading').textContent=UI.view==='tasks'?L('taskheadingList'):L('taskheadingPriorities'); }
+/* ============ tasks (original render, i18n + extra fields) ============ */
+function render(){
+ let n=data.tasks.length,d=data.tasks.filter(t=>t.done).length,r=n?Math.round(d/n*100):0;
+ $('total').textContent=n;$('done').textContent=d;$('rate').textContent=r+'%';$('minutes').textContent=data.minutes;
+ $('snapdone').textContent=d;$('snapfocus').textContent=data.minutes+' '+(lang==='zh'?'分钟':'min');$('taskbar').style.width=r+'%';
+ const f=$('filter').value,q=$('search').value.toLowerCase();
+ const list=data.tasks.filter(t=>(f==='all'||(f==='active'&&!t.done)||(f==='done'&&t.done))&&t.title.toLowerCase().includes(q));
+ $('count').textContent=list.length+' '+L('countUnit');
+ $('tasks').innerHTML=list.length?list.map(t=>{
+  let meta='<span class="pill '+t.priority+'">'+esc(prioLabel(t.priority))+'</span> · '+esc(L('added'))+' '+new Date(t.created).toLocaleDateString(lang==='zh'?'zh-CN':'en-US');
+  if(t.estimate)meta+=' · '+Number(t.estimate)+' '+esc(L('minutesUnit'));
+  if(t.due)meta+=' · '+esc(t.due===today()?L('dueToday'):t.due===tomorrow()?L('dueTomorrow'):t.due);
+  return '<div class="task '+(t.done?'done':'')+'"><input class="check" type="checkbox" data-check="'+esc(t.id)+'" '+(t.done?'checked':'')+'><div class="taskmain"><div class="tasktitle">'+esc(t.title)+'</div><div class="meta">'+meta+'</div></div><button class="del" data-del="'+esc(t.id)+'">×</button></div>';
+ }).join(''):'<div class="empty">'+esc(L('emptyTasks'))+'</div>';
+ document.querySelectorAll('[data-check]').forEach(e=>e.onchange=()=>{const t=findTask(e.dataset.check);if(t){t.done=e.checked;persist();render()}});
+ document.querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{if(!window.confirm(L('confirmDelete')))return;data.tasks=data.tasks.filter(x=>x.id!==e.dataset.del);persist();render()});
+}
+function add(){
+ let title=$('newtask').value.trim();if(!title)return;
+ data.tasks.unshift({id:uid(),title,priority:$('priority').value,done:false,created:Date.now(),estimate:30,due:today()});
+ $('newtask').value='';persist();render();toast(L('taskAdded'));
+}
+/* ============ pomodoro (original + refresh restore) ============ */
+function timer(){const m=Math.floor(secs/60),s=secs%60;$('timer').textContent=pad(m)+':'+pad(s);$('timerbar').style.width=((POMO-secs)/POMO*100)+'%';
+ $('start').textContent=running?L('pause'):(secs<POMO?L('resume'):L('start'));}
+function tick(){if(!running)return;secs=Math.max(0,Math.round((endTime-Date.now())/1000));timer();
+ if(secs<=0){clearInterval(interval);running=false;secs=POMO;endTime=0;data.minutes+=25;data.sessions++;persist();savePomo();render();$('timersub').textContent=L('timersubDone');timer();toast(L('focusDone'));}}
+function startPause(){if(running){secs=Math.max(0,Math.round((endTime-Date.now())/1000));running=false;clearInterval(interval);endTime=0;savePomo();timer();return}
+ if(secs<=0)secs=POMO;running=true;endTime=Date.now()+secs*1000;savePomo();interval=setInterval(tick,1000);timer();}
+function resetPomo(){clearInterval(interval);running=false;secs=POMO;endTime=0;savePomo();$('timersub').textContent=L('timersubReady');timer();}
+/* ============ settings ============ */
+function openSettings(){$('key').value=cfg.key||'';$('key').type='password';$('model').value=cfg.model||'openrouter/free';$('modal').classList.add('show');applyI18n()}
+function closeSettings(){$('modal').classList.remove('show')}
+function saveSettings(){cfg={key:$('key').value.trim(),model:$('model').value.trim()||'openrouter/free'};write(K.cfg,cfg);closeSettings();setStatus(cfg.key?L('statusConfigured'):L('statusOfflineMode'));renderMode();renderChat();toast(L('saved'))}
+function setStatus(s){UI.status=s;$('status').textContent=s}
+function setOutput(s){UI.output=s;$('output').textContent=s}
+/* ============ daily planner (original, bilingual + live AI) ============ */
+function offlinePlan(){
+ const a=data.tasks.filter(t=>!t.done).sort((x,y)=>({high:0,medium:1,low:2}[x.priority]-{high:0,medium:1,low:2}[y.priority]));
+ if(!a.length)return L('offlineEmpty');
+ return L('offlineHead')+L('offlineStart')+a[0].title+' ('+prioLabel(a[0].priority)+' '+(lang==='zh'?'优先级':'priority')+')\n'+L('offlineFocus')+(a[1]?L('offlineNext')+a[1].title+'.\n':L('offlineBreak'))+L('offlineTip');
+}
+async function generatePlan(){
+ if(!cfg.key){setOutput(offlinePlan());setStatus(L('statusOffline'));return}
+ const btn=$('plan');btn.disabled=true;btn.textContent=L('planThinking');setStatus(L('statusContact'));
+ const taskText=data.tasks.filter(t=>!t.done).map(t=>'- ['+t.priority+'] '+t.title).join('\n')||L('noTasks');
+ try{
+  const j=await requestOpenRouter([{role:'user',content:L('planPrompt')+taskText}],900);
+  setOutput(j);setStatus(L('statusLive')+(cfg.model||'openrouter/free'));
+ }catch(e){setOutput(offlinePlan()+L('planConnIssue')+errText(e));setStatus(L('statusCheck'))}
+ finally{btn.disabled=false;btn.textContent=L('planBtn')}
+}
+/* ============ OpenRouter ============ */
+const ENDPOINT='https://openrouter.ai/api/v1/chat/completions';
+function requestOpenRouter(messages,maxTokens){
+ return new Promise((resolve,reject)=>{
+  if(!cfg.key){reject(new Error('NO_KEY'));return}
+  const ctrl=('AbortController' in window)?new AbortController():null;
+  const t=setTimeout(()=>{if(ctrl)ctrl.abort()},90000);
+  const headers={'Authorization':'Bearer '+cfg.key,'Content-Type':'application/json',
+   'HTTP-Referer':(location.origin&&location.origin!=='null')?location.origin:'https://flowpilot.app','X-Title':'FlowPilot'};
+  fetch(ENDPOINT,{method:'POST',headers,body:JSON.stringify({model:cfg.model||'openrouter/free',messages,temperature:.6,max_tokens:maxTokens||1200,stream:false}),signal:ctrl?ctrl.signal:undefined})
+   .then(res=>res.text().then(txt=>{let j=null;try{j=JSON.parse(txt)}catch(e){}
+     if(!res.ok){const m=(j&&j.error&&j.error.message)?j.error.message:('HTTP '+res.status+' '+txt.slice(0,160));reject(new Error(m));return}
+     const c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+     if(typeof c==='string'&&c.trim())resolve(c);else reject(new Error('EMPTY'));}))
+   .catch(e=>reject(e&&e.name==='AbortError'?new Error('TIMEOUT'):e))
+   .then(()=>clearTimeout(t));
+ });
+}
+function errText(e){if(!e)return L('errNet');const m=e.message||String(e);
+ if(m==='NO_KEY')return L('errNoKey');if(m==='TIMEOUT'||m==='EMPTY')return m==='EMPTY'?L('errEmpty'):L('errNet');
+ if(e instanceof TypeError)return L('errNet');return L('errApi',{msg:m})}
+async function testConnection(){
+ const key=$('key').value.trim(),model=$('model').value.trim()||'openrouter/free';
+ if(!key){toast(L('testNoKey'));return}
+ const prev=cfg;cfg={key,model};const btn=$('testconn');btn.disabled=true;btn.textContent=L('testing');
+ try{await requestOpenRouter([{role:'user',content:'Reply with the single word OK.'}],16);toast(L('testOk'))}
+ catch(e){toast(L('testFail',{msg:errText(e)}))}
+ finally{cfg=prev;btn.disabled=false;btn.textContent=L('testConn')}
+}
+/* ============ AI chat: history + task context ============ */
+function systemPrompt(){
+ const langName=lang==='zh'?'Simplified Chinese (简体中文)':'English';
+ const td=data.tasks.map((t,i)=>({id:t.id,title:t.title,priority:t.priority,done:t.done,estimate_minutes:t.estimate||30,due:t.due||today(),order:i}));
+ return [
+  'You are FlowPilot, an AI productivity assistant embedded in a task-management web app.',
+  'CURRENT UI LANGUAGE: '+langName+'. You MUST always reply in '+langName+'. Keep replies concise, friendly and well structured.',
+  'You receive the FULL conversation history. You MUST understand and refer to earlier turns (continuous conversation, not isolated questions), remember what the user asked before, and answer follow-ups using that context.',
+  'CURRENT LOCAL DATE: '+today()+'. TOMORROW: '+tomorrow()+'.',
+  'CURRENT TASK DATA (JSON array, array index = display order):',
+  JSON.stringify(td,null,1),
+  'TOTAL: '+data.tasks.length+' tasks, '+data.tasks.filter(t=>!t.done).length+' active.',
+  '',
+  'TASK ACTION PROTOCOL (very important):',
+  'When the user asks you to manage, replan, reorganize, split, reprioritize, delete, reschedule, trim to a time budget, or move tasks, you MUST do BOTH:',
+  '1) Briefly explain the proposed adjustment in '+langName+'.',
+  '2) Append ONE fenced code block whose opening tag is exactly three backticks followed by flowpilot-plan, containing one JSON object and nothing else:',
+  '```flowpilot-plan',
+  '{"summary":"short summary in '+langName+'","actions":[ ... ]}',
+  '```',
+  'Supported action objects:',
+  '{"type":"add","title":"...","priority":"high|medium|low","estimate":30,"due":"YYYY-MM-DD"}',
+  '{"type":"update","id":"<existing id>","patch":{"title":"...","priority":"...","done":false,"estimate":30,"due":"YYYY-MM-DD"}}',
+  '{"type":"delete","ids":["<existing id>"]}',
+  '{"type":"reorder","order":["<existing id>", ...]}   <- full desired order of remaining task ids',
+  '{"type":"moveToTomorrow","ids":["<existing id>"]}',
+  'Rules: use ONLY ids that appear in the task data above for update/delete/reorder/moveToTomorrow; never invent ids. Titles should be in the user language. due is a local YYYY-MM-DD date. For pure conversation or questions, do NOT output a code block. Never output secrets or API keys. The user reviews the proposal and confirms before anything is applied, so phrase it as a proposal rather than a completed action.',
+  'You may combine several actions in one proposal. Always prefer concrete, actionable plans grounded in the actual task data above.'
+ ].join('\n');
+}
+function parseProposal(text){
+ const re=/```(?:flowpilot-plan)?\s*([\s\S]*?)```/g;let m,found=null,clean=text,raw=null;
+ while((m=re.exec(text))!==null){const s=m[1].trim();if(s.charAt(0)!=='{')continue;raw=s;try{const o=JSON.parse(s);if(o&&Array.isArray(o.actions)){found=o;clean=text.replace(m[0],'');break}}catch(e){}}
+ if(!found&&raw){const i=raw.indexOf('{'),j=raw.lastIndexOf('}');if(i>=0&&j>i){try{const o=JSON.parse(raw.slice(i,j+1));if(o&&Array.isArray(o.actions))found=o}catch(e){}}}
+ if(!found){let i=text.indexOf('{"summary"');if(i<0)i=text.indexOf('{"actions"');if(i>=0){const j=text.lastIndexOf('}');if(j>i){try{const o=JSON.parse(text.slice(i,j+1));if(o&&Array.isArray(o.actions)){found=o;clean=text.slice(0,i)+text.slice(j+1)}}catch(e){}}}}
+ return {clean:String(clean).trim(),proposal:found};
+}
+function historyMessages(){
+ const hist=chat.slice(-24).filter(m=>m.content&&(m.role==='user'||m.role==='assistant')).map(m=>({role:m.role==='user'?'user':'assistant',content:m.content}));
+ return [{role:'system',content:systemPrompt()}].concat(hist);
+}
+function pushMsg(role,content,extra){const m={role,content:String(content||''),ts:Date.now()};if(extra)Object.keys(extra).forEach(k=>m[k]=extra[k]);chat.push(m);if(chat.length>200)chat=chat.slice(-200);write(K.chat,chat);return m}
+function renderMode(){const el=$('chatmode');if(cfg.key){el.className='chatmode';el.innerHTML='<i></i>'+esc(L('modeAI',{model:cfg.model||'openrouter/free'}))}else{el.className='chatmode local';el.innerHTML='<i></i>'+esc(L('modeLocal'))}}
+function fmtTime(ts){const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function formatContent(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^###\s*(.+)$/gm,'<b>$1</b>')}
+function describeAction(a){
+ if(!a||!a.type)return L('actUnknown');
+ const names=ids=>(ids||[]).map(id=>{const t=findTask(id);return t?t.title:id});
+ if(a.type==='add')return L('actAdd',{v:a.title||''});
+ if(a.type==='delete')return L('actDelete',{v:names(a.ids||(a.id?[a.id]:[])).join(', ')||'—'});
+ if(a.type==='update'){const t=findTask(a.id);return L('actUpdate',{v:(t?t.title:a.id)+' → '+(a.patch&&a.patch.title?a.patch.title:JSON.stringify(a.patch||{}).slice(0,80))})}
+ if(a.type==='reorder')return L('actReorder',{n:(a.order||[]).length});
+ if(a.type==='moveToTomorrow')return L('actMove',{v:names(a.ids||(a.id?[a.id]:[])).join(', ')||'—'});
+ return L('actUnknown');
+}
+function renderChat(){
+ const box=$('chatbody');
+ if(!chat.length){
+  let chips='';['chip1','chip2','chip3','chip4'].forEach(k=>chips+='<button class="chip" data-chip="'+esc(L(k))+'">'+esc(L(k))+'</button>');
+  box.innerHTML='<div class="chatwelcome"><span class="big">✦</span>'+esc(L('chatWelcome'))+'<div class="chips">'+chips+'</div></div>'+(cfg.key?'':'<div class="warning" style="margin:0 auto;max-width:640px">'+esc(L('noKeyTip'))+'</div>');
+  return;
+ }
+ let h='';
+ chat.forEach((m,idx)=>{
+  const u=m.role==='user';
+  h+='<div class="msg '+(u?'user':'ai')+'"><div class="av">'+(u?'◉':'✦')+'</div><div style="min-width:0"><div class="bubble">'+formatContent(m.content)+(u?'':'<div class="msgtime">'+esc(fmtTime(m.ts))+'</div>')+'</div>';
+  if(m.proposal){const p=m.proposal,st=m.proposalState||'pending';
+   h+='<div class="proposal"><h4>✦ '+esc(L('proposalTitle'))+'</h4><div class="psum">'+esc(p.summary||L('proposalSummary'))+' · '+esc(L('actionCount',{n:(p.actions||[]).length}))+'</div><ul>';
+   (p.actions||[]).slice(0,30).forEach(a=>h+='<li>'+esc(describeAction(a))+'</li>');h+='</ul>';
+   if(st==='pending')h+='<div class="proposalbtns"><button class="btn primary small" data-proposal="'+idx+'" data-do="apply">'+esc(L('applyBtn'))+'</button><button class="btn small" data-proposal="'+idx+'" data-do="dismiss">'+esc(L('dismissBtn'))+'</button></div>';
+   else h+='<div class="propstate'+(st==='dismissed'?' cancel':'')+'">'+esc(st==='applied'?L('appliedTag'):L('dismissedTag'))+'</div>';
+   h+='</div>';
+  }
+  h+='</div></div>';
+ });
+ if(UI.busy)h+='<div class="msg ai"><div class="av">✦</div><div class="bubble typing"><i></i><i></i><i></i><span style="margin-left:8px;font-size:11px;color:var(--m)">'+esc(L('chatTyping'))+'</span></div></div>';
+ box.innerHTML=h;box.scrollTop=box.scrollHeight;
+}
+function applyActions(actions){
+ actions.forEach(a=>{
+  if(!a||!a.type)return;
+  if(a.type==='add'){if(a.title)data.tasks.unshift({id:uid(),title:String(a.title).slice(0,120),priority:['high','low'].includes(a.priority)?a.priority:'medium',done:false,created:Date.now(),estimate:Math.max(5,Math.min(480,Number(a.estimate)||30)),due:String(a.due||today()).slice(0,10)})}
+  else if(a.type==='update'){const t=findTask(a.id);if(t&&a.patch&&typeof a.patch==='object'){
+   ['title','priority','done','estimate','due'].forEach(k=>{if(!Object.prototype.hasOwnProperty.call(a.patch,k))return;
+    if(k==='title')t.title=String(a.patch.title).slice(0,120);
+    else if(k==='priority'&&['high','medium','low'].includes(a.patch.priority))t.priority=a.patch.priority;
+    else if(k==='done')t.done=!!a.patch.done;
+    else if(k==='estimate')t.estimate=Math.max(5,Math.min(480,Number(a.patch.estimate)||30));
+    else if(k==='due')t.due=String(a.patch.due||'').slice(0,10);});}}
+  else if(a.type==='delete'){const ids=a.ids||(a.id?[a.id]:[]);data.tasks=data.tasks.filter(t=>ids.indexOf(t.id)<0)}
+  else if(a.type==='reorder'){const order=a.order||[],map={},out=[];data.tasks.forEach(t=>map[t.id]=t);order.forEach(id=>{if(map[id]){out.push(map[id]);delete map[id]}});data.tasks.forEach(t=>{if(map[t.id])out.push(t)});data.tasks=out}
+  else if(a.type==='moveToTomorrow'){const ids=a.ids||(a.id?[a.id]:[]);data.tasks.forEach(t=>{if(ids.indexOf(t.id)>=0)t.due=tomorrow()})}
+ });
+ persist();
+}
+const handled=m=>m.proposalState&&m.proposalState!=='pending';
+function applyProposal(idx){const m=chat[idx];if(!m||!m.proposal||handled(m))return;applyActions(m.proposal.actions||[]);m.proposalState='applied';write(K.chat,chat);render();renderChat();toast(L('applied'))}
+function dismissProposal(idx){const m=chat[idx];if(!m||handled(m))return;m.proposalState='dismissed';write(K.chat,chat);renderChat();toast(L('dismissed'))}
+async function sendMessage(text){
+ if(UI.busy)return;text=String(text||'').trim();if(!text)return;
+ if(!cfg.key&&!chat.length)pushMsg('assistant',L('noKeyTip'));
+ pushMsg('user',text);$('chatinput').value='';$('chatinput').style.height='auto';
+ UI.busy=true;$('send').disabled=true;renderChat();
+ const messages=historyMessages();
+ try{
+  const raw=cfg.key?await requestOpenRouter(messages,1200):localReply(text);
+  const p=parseProposal(String(raw||''));
+  pushMsg('assistant',p.clean||L('errEmpty'),p.proposal?{proposal:p.proposal,proposalState:'pending'}:null);
+ }catch(e){pushMsg('assistant',errText(e))}
+ finally{UI.busy=false;$('send').disabled=false;renderChat()}
+}
+/* ============ local rules fallback (offline, no key) ============ */
+const has=(s,a)=>a.some(x=>s.indexOf(x)>=0);
+const prioRank=p=>p==='high'?0:p==='medium'?1:2;
+function localReply(text){
+ const s=text.toLowerCase(),total=data.tasks.length,active=data.tasks.filter(t=>!t.done).length,done=total-active;
+ let budget=null,reply='',proposal=null;
+ const hm=s.match(/(\d+(?:\.\d+)?)\s*(?:个)?小时|(\d+(?:\.\d+)?)\s*hours?/);if(hm)budget=Math.round(parseFloat(hm[1]||hm[2])*60);
+ const mm=s.match(/(\d+)\s*分钟|(\d+)\s*minutes?/);if(mm&&budget===null)budget=parseInt(mm[1]||mm[2],10);
+ if(budget===null&&has(s,['两个小时','两小时','只有两个','两个钟','2小时','2 小时','two hours','2 hours']))budget=120;
+ const wantSplit=has(s,['拆分','拆成','分解成','分成','split','break down','breakdown']);
+ const wantDelete=has(s,['删除','清理','不需要','移除','去掉','delete','remove','clean up','cleanup']);
+ const wantMove=has(s,['明天','顺延','推迟','延期','tomorrow','postpone','reschedule to']);
+ const wantReorder=has(s,['重新安排','重排','排在前','最重要','优先级','调整任务','调整计划','安排今天','replan','reorder','rearrange','prioriti','most important','organize my']);
+ const wantPlan=has(s,['每日计划','生成计划','排程','daily plan','schedule']);
+ if(wantSplit){
+  let big=null;data.tasks.filter(t=>!t.done).forEach(t=>{if(!big||(t.estimate||30)>(big.estimate||30)||((t.estimate||30)===(big.estimate||30)&&t.title.length>big.title.length))big=t});
+  if(big){const each=Math.max(5,Math.round((big.estimate||30)/5)),acts=[{type:'delete',ids:[big.id]}];
+   for(let i=1;i<=5;i++)acts.push({type:'add',title:(lang==='zh'?big.title+' · 第 '+i+' 步':big.title+' · Step '+i),priority:big.priority,estimate:each,due:big.due||today()});
+   reply=L('localSplit',{v:big.title});proposal={summary:reply,actions:acts};
+  }else reply=L('localSplitNone');
+ }else if(budget!==null&&(wantReorder||wantPlan||wantMove||has(s,['今天','today','调整','adjust','fit']))){
+  const sorted=data.tasks.filter(t=>!t.done&&(!t.due||t.due<=today())).sort((a,b)=>prioRank(a.priority)-prioRank(b.priority)||(a.estimate||30)-(b.estimate||30));
+  const order=[],move=[];let used=0;
+  sorted.forEach(t=>{if(used+(t.estimate||30)<=budget){used+=(t.estimate||30);order.push(t.id)}else move.push(t.id)});
+  data.tasks.forEach(t=>{if(t.done)order.push(t.id)});
+  const acts=[{type:'reorder',order}];if(move.length)acts.push({type:'moveToTomorrow',ids:move});
+  reply=L('localBudget',{h:Math.round(budget/60*10)/10,m:budget});proposal={summary:reply,actions:acts};
+ }else if(wantDelete){
+  const ids=data.tasks.filter(t=>t.done).map(t=>t.id);
+  if(ids.length){reply=L('localDelete',{n:ids.length});proposal={summary:reply,actions:[{type:'delete',ids}]}}else reply=L('localDeleteNone');
+ }else if(wantMove){
+  const ids=data.tasks.filter(t=>!t.done&&(!t.due||t.due<=today())).map(t=>t.id);
+  if(ids.length){reply=L('localMove',{n:ids.length});proposal={summary:reply,actions:[{type:'moveToTomorrow',ids}]}}else reply=L('localMoveNone');
+ }else if(wantReorder||wantPlan){
+  const order=data.tasks.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0)||prioRank(a.priority)-prioRank(b.priority)||(a.estimate||30)-(b.estimate||30)).map(t=>t.id);
+  reply=wantPlan?L('localPlan'):L('localReorder');proposal={summary:reply,actions:[{type:'reorder',order}]};
+ }else{
+  reply=L('localDefault');let prev=null;
+  for(let q=chat.length-2;q>=0;q--){if(chat[q].role==='user'){prev=chat[q].content;break}}
+  if(prev&&prev!==text)reply+=L('localCtx',{v:String(prev).slice(0,60)});
+ }
+ let out=L('localGreet',{total,active,done})+'\n\n'+reply;
+ if(proposal)out+='\n\n```flowpilot-plan\n'+JSON.stringify(proposal)+'\n```';
+ return out;
+}
+/* ============ language switch (no reload, no data loss) ============ */
+function setLang(l){if(lang===l)return;lang=l;write(K.lang,lang);applyI18n();renderDates();renderView();render();renderChat();renderMode();timer();
+ setStatus(UI.status);setOutput(UI.output);}
+/* ============ events ============ */
+$('langZh').onclick=()=>setLang('zh');$('langEn').onclick=()=>setLang('en');
+$('add').onclick=add;$('newtask').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}};
+$('focusAdd').onclick=()=>$('newtask').focus();$('filter').onchange=render;$('search').oninput=render;
+$('start').onclick=startPause;$('reset').onclick=resetPomo;
+$('settings').onclick=openSettings;$('cancel').onclick=closeSettings;$('save').onclick=saveSettings;$('testconn').onclick=testConnection;
+$('togglekey').onclick=()=>{$('key').type=$('key').type==='password'?'text':'password';$('togglekey').textContent=$('key').type==='password'?L('showKey'):L('hideKey')};
+$('modal').onclick=e=>{if(e.target===$('modal'))closeSettings()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
+$('plan').onclick=generatePlan;
+$('send').onclick=()=>sendMessage($('chatinput').value);
+$('chatinput').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(130,this.scrollHeight)+'px'});
+$('chatinput').addEventListener('compositionstart',()=>UI.composing=true);
+$('chatinput').addEventListener('compositionend',()=>UI.composing=false);
+$('chatinput').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!UI.composing){e.preventDefault();sendMessage($('chatinput').value)}};
+$('clearchat').onclick=()=>{if(!chat.length)return;if(!window.confirm(L('chatClearConfirm')))return;chat=[];write(K.chat,chat);renderChat();toast(L('chatCleared'))};
+$('togglechat').onclick=()=>{const c=$('chatcard').classList.toggle('collapsed');$('togglechat').textContent=c?'▴':'▾';if(!c)$('chatbody').scrollTop=$('chatbody').scrollHeight};
+$('chatbody').onclick=e=>{
+ const chip=e.target.closest('[data-chip]');if(chip){sendMessage(chip.dataset.chip);return}
+ const b=e.target.closest('[data-proposal]');if(!b)return;
+ const idx=parseInt(b.dataset.proposal,10);if(b.dataset.do==='apply')applyProposal(idx);else dismissProposal(idx);
+};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ UI.view=b.dataset.view;renderView();
+ if(UI.view==='focus')$('timer').scrollIntoView({behavior:'smooth',block:'center'});
+ else if(UI.view==='tasks')$('newtask').scrollIntoView({behavior:'smooth',block:'center'});
+ else if(UI.view==='insights')$('snapdone').scrollIntoView({behavior:'smooth',block:'center'});
+ else scrollTo({top:0,behavior:'smooth'});
+});
+/* ============ init ============ */
+if(pm&&typeof pm==='object'&&pm.running&&pm.endTime>Date.now()){running=true;endTime=pm.endTime;secs=Math.max(0,Math.round((endTime-Date.now())/1000));interval=setInterval(tick,1000)}
+else if(pm&&pm.endTime&&pm.endTime<=Date.now()&&pm.running){data.minutes+=25;data.sessions++;persist();secs=POMO;savePomo()}
+else if(pm&&typeof pm.secs==='number'&&pm.secs>0&&pm.secs<POMO)secs=pm.secs;
+applyI18n();renderDates();renderView();render();renderMode();
+setStatus(L('statusReady'));setOutput(L('outputEmpty'));
+$('timersub').textContent=L('timersubReady');timer();renderChat();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+})();
 </script></body></html>
